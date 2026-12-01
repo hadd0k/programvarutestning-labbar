@@ -1,0 +1,61 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: "FreeSans, Helvetica, Arial, sans-serif"
+  themeVariables:
+    fontFamily: "FreeSans, Helvetica, Arial, sans-serif"
+    fontSize: "18px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#000000"
+    primaryTextColor: "#000000"
+    lineColor: "#000000"
+    edgeLabelBackground: "#ffffff"
+  themeCSS: ".edgeLabel, .edgeLabel p { background: #fff !important; }"
+  flowchart:
+    curve: linear
+    nodeSpacing: 12
+    rankSpacing: 12
+    padding: 6
+    diagramPadding: 4
+    htmlLabels: true
+    wrappingWidth: 400
+---
+flowchart TB
+  %% column 1: input validation
+  n1([1. Start]) --> n2{"2. day &lt; 1"}
+  n2 -- T --> n3
+  n2 -- F --> n4{"4. month &lt; 1"}
+  n4 -- T --> n3
+  n4 -- F --> n5{"5. month &gt; 12"}
+  n5 -- T --> n3
+  n5 -- F --> n6{"6. year &lt; 1801"}
+  n6 -- T --> n3
+  n6 -- F --> n7{"7. year &gt; 2021"}
+  n7 -- T --> n3
+  n7 -- F --> n8["8. tDay = day<br/>tMonth = month<br/>tYear = year"]
+  n8 --> B1((B))
+  n3["3. return<br/>'invalid Input Date'"]
+
+  %% column 2: 31-day and 30-day months
+  B2((B)) --> n9{"9. isThirtyOne<br/>DayMonth"}
+  n9 -- T --> n10{"10. day &lt; 31"}
+  n10 -- T --> n11["11. tDay =<br/>day+1"]
+  n10 -- F --> n12["12. tDay = 1<br/>tMonth = month+1"]
+  n11 --> n38
+  n12 --> n38
+  n9 -- F --> n13{"13. isThirty<br/>DayMonth"}
+  n13 -- T --> n14{"14. day &lt; 30"}
+  n14 -- T --> n15["15. tDay =<br/>day+1"]
+  n15 --> n38
+  n14 -- F --> n16{"16. day == 30"}
+  n16 -- T --> n17["17. tDay = 1<br/>tMonth = month+1"]
+  n16 -- F --> n18["18. return<br/>'Invalid Input Date'"]
+  n17 --> n38
+  n13 -- F --> A1((A))
+  n38(["38. return<br/>tMonth/tDay/tYear"])
+
+  class A1,B1,B2 conn
+  classDef conn stroke-width:1.5px,font-weight:bold;
+  classDef default stroke-width:1.5px;
+  linkStyle default stroke-width:1.5px;

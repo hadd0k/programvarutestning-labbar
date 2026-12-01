@@ -1,0 +1,92 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: "FreeSans, Helvetica, Arial, sans-serif"
+  themeVariables:
+    fontFamily: "FreeSans, Helvetica, Arial, sans-serif"
+    fontSize: "18px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#000000"
+    primaryTextColor: "#000000"
+    lineColor: "#000000"
+    edgeLabelBackground: "#ffffff"
+  themeCSS: ".edgeLabel, .edgeLabel p { background: #fff !important; }"
+  flowchart:
+    curve: linear
+    nodeSpacing: 12
+    rankSpacing: 12
+    padding: 6
+    diagramPadding: 4
+    htmlLabels: true
+    wrappingWidth: 400
+---
+flowchart TB
+  n1([1. Start]) --> n2{"2. day &lt; 1"}
+  n2 -- T --> n3
+  n2 -- F --> n4{"4. month &lt; 1"}
+  n4 -- T --> n3
+  n4 -- F --> n5{"5. month &gt; 12"}
+  n5 -- T --> n3
+  n5 -- F --> n6{"6. year &lt; 1801"}
+  n6 -- T --> n3
+  n6 -- F --> n7{"7. year &gt; 2021"}
+  n7 -- T --> n3
+  n7 -- F --> n8["8. tDay = day<br/>tMonth = month<br/>tYear = year"]
+
+  n8 --> n9{"9. isThirtyOne<br/>DayMonth"}
+  n9 -- T --> n10{"10. day &lt; 31"}
+  n10 -- T --> n11["11. tDay =<br/>day+1"]
+  n10 -- F --> n12["12. tDay = 1<br/>tMonth = month+1"]
+  n11 --> n38
+  n12 --> n38
+
+  n9 -- F --> n13{"13. isThirty<br/>DayMonth"}
+  n13 -- T --> n14{"14. day &lt; 30"}
+  n14 -- T --> n15["15. tDay =<br/>day+1"]
+  n15 --> n38
+  n14 -- F --> n16{"16. day == 30"}
+  n16 -- T --> n17["17. tDay = 1<br/>tMonth = month+1"]
+  n16 -- F --> n18
+  n17 --> n38
+
+  n13 -- F --> n19{"19. is<br/>December"}
+  n19 -- T --> n20{"20. day &lt;= 31"}
+  n20 -- T --> n21["21. tDay =<br/>day+1"]
+  n21 --> n38
+  n20 -- F --> n22["22. tDay = 1<br/>tMonth = 1"]
+  n22 --> n23{"23. year == 2021"}
+  n23 -- T --> n24
+  n23 -- F --> n25["25. tYear = year+1"]
+  n25 --> n38
+
+  n19 -- F --> n26{"26. is<br/>February"}
+  n26 -- T --> n27{"27. day &lt; 28"}
+  n27 -- T --> n28["28. tDay =<br/>day+1"]
+  n28 --> n38
+  n27 -- F --> n29{"29. day == 28"}
+  n29 -- T --> n30{"30. is<br/>LeapYear"}
+  n30 -- T --> n31["31. tDay = 29"]
+  n30 -- F --> n32["32. tDay = 1<br/>tMonth = 3"]
+  n31 --> n38
+  n32 --> n38
+
+  n29 -- F --> n33{"33. day == 29"}
+  n33 -- T --> n34{"34. is<br/>LeapYear"}
+  n34 -- T --> n35["35. tDay = 1<br/>tMonth = 3"]
+  n34 -- F --> n36
+  n35 --> n38
+  n33 -- F --> n37{"37. day &gt; 29"}
+  n37 -- T --> n36
+  n37 -- F --> n38
+
+  n26 -- F --> n38
+
+  n3["3. return<br/>'invalid Input Date'"]
+  n18["18. return<br/>'Invalid Input Date'"]
+  n24["24. return<br/>'Invalid Next Year'"]
+  n36["36. return<br/>'Invalid Input Date'"]
+  n38(["38. return tMonth/tDay/tYear"])
+
+  classDef default stroke-width:1.5px;
+  linkStyle default stroke-width:1.5px;

@@ -1,0 +1,64 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: "FreeSans, Helvetica, Arial, sans-serif"
+  themeVariables:
+    fontFamily: "FreeSans, Helvetica, Arial, sans-serif"
+    fontSize: "18px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#000000"
+    primaryTextColor: "#000000"
+    lineColor: "#000000"
+    edgeLabelBackground: "#ffffff"
+  themeCSS: ".edgeLabel, .edgeLabel p { background: #fff !important; }"
+  flowchart:
+    curve: linear
+    nodeSpacing: 12
+    rankSpacing: 12
+    padding: 6
+    diagramPadding: 4
+    htmlLabels: true
+    wrappingWidth: 400
+---
+flowchart TB
+  %% column 1: December
+  A2((A)) --> n19{"19. is<br/>December"}
+  n19 -- T --> n20{"20. day &lt;= 31"}
+  n20 -- T --> n21["21. tDay =<br/>day+1"]
+  n20 -- F --> n22["22. tDay = 1<br/>tMonth = 1"]
+  n22 --> n23{"23. year == 2021"}
+  n23 -- T --> n24["24. return<br/>'Invalid Next Year'"]
+  n23 -- F --> n25["25. tYear =<br/>year+1"]
+  n21 --> n38a
+  n25 --> n38a
+  n19 -- F --> C1((C))
+  n38a(["38. return<br/>tMonth/tDay/tYear"])
+
+  %% column 2: February
+  C2((C)) --> n26{"26. is<br/>February"}
+  n26 -- T --> n27{"27. day &lt; 28"}
+  n27 -- T --> n28["28. tDay =<br/>day+1"]
+  n28 --> n38
+  n27 -- F --> n29{"29. day == 28"}
+  n29 -- T --> n30{"30. is<br/>LeapYear"}
+  n30 -- T --> n31["31. tDay = 29"]
+  n30 -- F --> n32["32. tDay = 1<br/>tMonth = 3"]
+  n31 --> n38
+  n32 --> n38
+  n29 -- F --> n33{"33. day == 29"}
+  n33 -- T --> n34{"34. is<br/>LeapYear"}
+  n34 -- T --> n35["35. tDay = 1<br/>tMonth = 3"]
+  n34 -- F --> n36
+  n35 --> n38
+  n33 -- F --> n37{"37. day &gt; 29"}
+  n37 -- T --> n36
+  n37 -- F --> n38
+  n26 -- F --> n38
+  n36["36. return<br/>'Invalid Input Date'"]
+  n38(["38. return<br/>tMonth/tDay/tYear"])
+
+  class A2,C1,C2 conn
+  classDef conn stroke-width:1.5px,font-weight:bold;
+  classDef default stroke-width:1.5px;
+  linkStyle default stroke-width:1.5px;
